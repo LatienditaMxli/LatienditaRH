@@ -2,6 +2,49 @@
 📋 LATIENDITAPOS RH — REGISTRO DE CAMBIOS
 ════════════════════════════════════════════════════════════════
 
+📌 ACTUALIZACIÓN 2026-12-07  (sobre la versión 1.0.0.2)
+───────────────────────────────────────────────────────────────
+💵 SALARIOS MÍNIMOS 2027 — PUBLICADOS POR LA CONASAMI
+───────────────────────────────────────────────────────────────
+
+La CONASAMI aprobó por unanimidad el 7 de diciembre de 2026 el
+incremento de los salarios mínimos que rige desde el 1 de enero de
+2027. Esta actualización los aplica en todo el sistema.
+
+• NUEVOS VALORES
+  - Zona general ........... $348.12 diarios (antes 315.04, +10.5%)
+  - Frontera Norte ......... $462.91 diarios (antes 440.87,  +5.0%)
+  - Equivalente mensual (× 30.4):
+       general  $10,582.85   |   frontera  $14,072.46
+
+• SE ACTUALIZARON TODOS LOS CÁLCULOS QUE USAN EL SALARIO MÍNIMO
+  - Validación del sueldo diario del empleado según su zona salarial
+  - Exención de ISR de la prima dominical (1 SM por domingo trabajado)
+  - Tope de la prima de antigüedad en finiquitos (2 SM)
+  - Parámetros del ejercicio y valores por omisión del sistema
+
+• MIGRACIÓN AUTOMÁTICA DE LA BASE
+  - Al abrir el programa se actualizan las dos claves de configuración
+    SOLO si todavía tienen el valor de 2026; si el usuario ya las había
+    ajustado a mano, se respetan.
+  - Se preparan los parámetros del ejercicio 2027 (finiquitos y prima
+    dominical) copiando los de 2026 con el salario nuevo.
+  - Es idempotente: abrir el programa varias veces no duplica nada.
+
+• LO QUE SIGUE PENDIENTE (a propósito)
+  - UMA 2027: el INEGI la publica en enero y rige del 1 de febrero al
+    31 de enero siguiente. Se captura en Configuración → Parámetros
+    del año cuando salga en el DOF.
+  - Límite de exención de ISR: es un parámetro fiscal, no el salario
+    mínimo; no se recalcula solo.
+  - Las tablas de ISR no cambian por el salario mínimo.
+
+• MANUAL ACTUALIZADO
+  - Tabla de zonas con los valores 2027 y su equivalente mensual
+  - Mensajes de validación y de error con los nuevos montos
+  - Tabla de parámetros del año y de claves de configuración
+
+
 📌 VERSIÓN 1.0.0.1 (2026-11-16)
 ────────────────────────────────────────────────────────────────
 ⚖️ ACTUALIZACIÓN LEGAL — REFORMA LABORAL DEL 1 DE MAYO DE 2026
